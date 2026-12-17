@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0 matplotlib==3.10.8 reportlab==4.4.4 pillow==12.0.0
-      - run: |
+      - name: Regenerate scientific results and report
+        id: generate
+        run: |
           set -o pipefail
           node experiences/run.mjs --references | tee validation/experiments-log.txt
           python experiences/figures.py
@@ -30,7 +32,9 @@ jobs:
           python rapport/build_report.py
           node -e 'const fs=require("fs"),crypto=require("crypto"); fs.writeFileSync("validation/results/metadata.json", JSON.stringify({version:"1.0.0",engine_sha256:crypto.createHash("sha256").update(fs.readFileSync("docs/engines.mjs")).digest("hex"),node:process.version,commit:process.env.GITHUB_SHA},null,2))'
       - run: python -m playwright install --with-deps chromium
-      - run: python validation/browser_check.py
+      - name: Chromium end-to-end checks
+        id: browser
+        run: python validation/browser_check.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -42,11 +46,13 @@ jobs:
             validation/interface-*.png
             validation/test-log.txt
       - name: Publish regenerated report and data
-        if: github.ref == 'refs/heads/main'
+        if: always() && github.ref == 'refs/heads/main' && steps.generate.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rapport/Bitcoin_Lab_Rapport.pdf validation/results validation/test-log.txt validation/experiments-log.txt validation/browser-check.json Bitcoin_Lab_Apercu.html
+          printf 'Chromium: %s\n' '${{ steps.browser.outcome }}' > validation/browser-status.txt
+          git add rapport/Bitcoin_Lab_Rapport.pdf validation/results validation/test-log.txt validation/experiments-log.txt validation/browser-status.txt Bitcoin_Lab_Apercu.html
+          if [ -f validation/browser-check.json ]; then git add validation/browser-check.json; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Publish validated report and reproducible results v1.0.0"
           git push origin HEAD:main
