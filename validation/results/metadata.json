@@ -1,7 +1,6 @@
 {
-  "version": "0.2.0-experimental",
-  "engine_sha256": "e5b3f454627f3bca4c9e59673048a383eb118a5fdd7ad367e3c705d0e21ff341",
-  "node": "v22.16.0",
-  "browser_test": "blocked by environment; not verified",
-  "commit": "to identify after publishing"
+  "version": "1.0.0",
+  "engine_sha256": "26d74b80298302a9d1bacf3767c608b297fc41840cfb3976d089b38ec229ddcf",
+  "node": "v22.23.5",
+  "commit": "d6ede86fa81841edd2ca88681770e14827da1788"
 }

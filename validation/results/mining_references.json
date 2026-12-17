@@ -1,6 +1,6 @@
 [
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.3333333333333333,
     "gamma": 0,
@@ -20,13 +20,13 @@
     "n_states": 22517,
     "bisections": 17,
     "iterations": 21656,
-    "seconds": 10.575231000999999,
+    "seconds": 6.305297222000001,
     "complete": true,
     "expected": 0.33705,
     "absoluteError": 8.747080925686213e-7
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.35,
     "gamma": 0,
@@ -46,13 +46,13 @@
     "n_states": 22517,
     "bisections": 16,
     "iterations": 23580,
-    "seconds": 11.221535139,
+    "seconds": 6.973493914000002,
     "complete": true,
     "expected": 0.37077,
     "absoluteError": 0.0000033712558204501697
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.375,
     "gamma": 0,
@@ -72,7 +72,7 @@
     "n_states": 22517,
     "bisections": 16,
     "iterations": 29505,
-    "seconds": 14.912445649,
+    "seconds": 8.499958106000001,
     "complete": true,
     "expected": 0.426,
     "absoluteError": 0.0000029131193791664955

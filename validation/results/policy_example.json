@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0-experimental",
+  "version": "1.0.0",
   "method": "Sapirshtein et al. (option A)",
   "alpha": 0.4,
   "gamma": 0.5,
@@ -19,7 +19,7 @@
   "n_states": 2237,
   "bisections": 20,
   "iterations": 18304,
-  "seconds": 0.9127506410000006,
+  "seconds": 0.5440614339999997,
   "complete": true,
   "policy": [
     {

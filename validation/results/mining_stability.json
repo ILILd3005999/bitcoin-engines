@@ -1,6 +1,6 @@
 [
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.3,
     "gamma": 0,
@@ -20,11 +20,11 @@
     "n_states": 247,
     "bisections": 20,
     "iterations": 3063,
-    "seconds": 0.0181117720000002,
+    "seconds": 0.009895524999999907,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.3,
     "gamma": 0,
@@ -44,11 +44,11 @@
     "n_states": 992,
     "bisections": 20,
     "iterations": 5952,
-    "seconds": 0.13145251199999985,
+    "seconds": 0.07874777300000005,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.3,
     "gamma": 0,
@@ -68,11 +68,11 @@
     "n_states": 3982,
     "bisections": 20,
     "iterations": 10125,
-    "seconds": 0.8976685469999993,
+    "seconds": 0.5196975440000001,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.4,
     "gamma": 0.5,
@@ -92,11 +92,11 @@
     "n_states": 247,
     "bisections": 20,
     "iterations": 5074,
-    "seconds": 0.02630472800000007,
+    "seconds": 0.016417439000000287,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.4,
     "gamma": 0.5,
@@ -116,11 +116,11 @@
     "n_states": 992,
     "bisections": 20,
     "iterations": 12714,
-    "seconds": 0.2725874880000001,
+    "seconds": 0.16843258000000014,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.4,
     "gamma": 0.5,
@@ -140,7 +140,7 @@
     "n_states": 3982,
     "bisections": 20,
     "iterations": 23146,
-    "seconds": 1.9985025590000005,
+    "seconds": 1.27122757,
     "complete": true
   }
 ]

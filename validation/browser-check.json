@@ -1,0 +1,16 @@
+{
+  "double": {
+    "browser": 4.980391364954163,
+    "node": 4.980391364954163,
+    "equal": true,
+    "export_json": true
+  },
+  "mining": {
+    "browser": 0.43017648983910295,
+    "node": 0.43017648983910295,
+    "equal": true,
+    "export_json": true
+  },
+  "policy_csv": true,
+  "invalid_input": true
+}

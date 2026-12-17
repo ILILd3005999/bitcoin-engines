@@ -1,6 +1,6 @@
 [
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.1,
     "gamma": 0,
@@ -20,11 +20,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 3312,
-    "seconds": 0.23507068100000003,
+    "seconds": 0.151794457,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.1,
     "gamma": 0.5,
@@ -44,11 +44,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 3246,
-    "seconds": 0.22008301600000005,
+    "seconds": 0.146992012,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.1,
     "gamma": 1,
@@ -68,11 +68,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 3203,
-    "seconds": 0.16788897999999994,
+    "seconds": 0.11883572499999996,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.2,
     "gamma": 0,
@@ -92,11 +92,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 4901,
-    "seconds": 0.24841008199999998,
+    "seconds": 0.15212862199999996,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.2,
     "gamma": 0.5,
@@ -116,11 +116,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 4763,
-    "seconds": 0.24080916499999988,
+    "seconds": 0.14942158299999994,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.2,
     "gamma": 1,
@@ -140,11 +140,11 @@
     "n_states": 2237,
     "bisections": 4,
     "iterations": 1377,
-    "seconds": 0.08364437599999996,
+    "seconds": 0.04746134400000005,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.3,
     "gamma": 0,
@@ -164,11 +164,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 8172,
-    "seconds": 0.422892083,
+    "seconds": 0.24097124799999994,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.3,
     "gamma": 0.5,
@@ -188,11 +188,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 8411,
-    "seconds": 0.406571858,
+    "seconds": 0.2503097890000001,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.3,
     "gamma": 1,
@@ -212,11 +212,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 8406,
-    "seconds": 0.47827808300000013,
+    "seconds": 0.24985443700000018,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.4,
     "gamma": 0,
@@ -236,11 +236,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 17644,
-    "seconds": 0.9050235830000002,
+    "seconds": 0.522509113,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.4,
     "gamma": 0.5,
@@ -260,11 +260,11 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 18304,
-    "seconds": 0.9127506410000006,
+    "seconds": 0.5440614339999997,
     "complete": true
   },
   {
-    "version": "0.2.0-experimental",
+    "version": "1.0.0",
     "method": "Sapirshtein et al. (option A)",
     "alpha": 0.4,
     "gamma": 1,
@@ -284,7 +284,7 @@
     "n_states": 2237,
     "bisections": 20,
     "iterations": 18939,
-    "seconds": 0.9035068960000008,
+    "seconds": 0.550018012,
     "complete": true
   }
 ]
