@@ -1,0 +1,1 @@
+Non exécuté jusqu'au bout : Chromium refuse la navigation HTTP locale avec ERR_BLOCKED_BY_ADMINISTRATOR dans l'environnement de génération. Le script browser_check.py reste à lancer sur l'ordinateur de l'étudiant. Les tests Node et la vérification syntaxique des modules ont réussi. L'application n'a pas été publiée sur GitHub Pages depuis cet environnement.

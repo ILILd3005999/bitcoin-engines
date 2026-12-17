@@ -1,72 +1,63 @@
-# Deux moteurs de calcul pour Bitcoin — Majeure FinTech
+# Bitcoin Lab — deux moteurs de calcul scientifique
 
-> **État actuel du dépôt : moteur 2 terminé (Python), moteur 1 et interface web à venir.**
-> Voir « Limites connues » en bas de page.
+**Ilyasse Dounia — ESILV A5, majeure FinTech.** Version de travail `0.2.0-experimental`.
 
-**Contributeurs :** _à compléter_
-**Liens des applications :** _à compléter après déploiement sur GitHub Pages_
-**Commit du rendu :** _à compléter (tag Git)_
+- Dépôt : https://github.com/ILILd3005999/bitcoin-engines
+- URL attendue après activation de Pages : https://ilild3005999.github.io/bitcoin-engines/ (déploiement à vérifier).
+- Rapport de travail : `rapport/Bitcoin_Lab_Rapport.pdf`.
 
-## Contenu
+## État de validation
 
-| Dossier | Rôle |
-|---|---|
-| `selfish/` | Moteur 2 : MDP du minage égoïste (`mdp.py`), solveur et bornes (`solver.py`) |
-| `experiments/` | Scripts qui régénèrent les tableaux, figures et exports |
-| `tests/` | Tests automatiques et cas de reproduction (`tests/reference/`) |
-| `results/` | CSV, JSON, figures et tableaux Markdown générés |
-| `report/` | Squelette du rapport |
+Le moteur 2 (option A) fonctionne et reproduit trois cas de la table 2 de Sapirshtein et al., à T=95 et epsilon=10^-5. Les 12 cas d'exploration et 6 de stabilité sont exportés. Le moteur 1 est un **prototype**, car l'article Zenodo v2 n'a pas pu être consulté : il retrouve deux des trois repères, mais donne 5,641870 contre 5,693999 pour q=0,4 et z=6. La règle de départage, les conditions d'horizon et beta ne peuvent pas être certifiées conformes à l'Algorithme 1. La stabilité empirique n'est pas la borne beta. Ne pas présenter cette version comme une remise scientifique complète.
 
-## Installation et lancement
+## Démarrage rapide (Windows)
 
-```bash
-pip install -r requirements.txt
-python -m pytest tests -v                 # 34 tests, environ 20 s
-python -m experiments.run_mining all      # grille, stabilité en Lmax, politiques (quelques minutes)
-python -c "from selfish.solver import solve; r = solve(0.35, 0.5, 40); print(r.rho_hat, r.rho_lo, r.rho_hi, r.rho_ub)"
+Installer Node.js 22 LTS (ou version récente compatible) : https://nodejs.org/. Python 3 sert uniquement pour le serveur local, les figures et le test navigateur. Les deux moteurs JavaScript n'ont aucune dépendance externe.
+
+Depuis la racine du dépôt :
+
+```powershell
+node --test validation/tests.mjs
+node validation/cli.mjs double q=0.3 z=3
+node validation/cli.mjs mining alpha=0.35 gamma=0.5 lmax=30
+node experiences/run.mjs
+node experiences/run.mjs --references
+py -m http.server 8000 --directory docs
 ```
 
-## Moteur 2 — minage optimal (option A : Sapirshtein, Sompolinsky, Zohar)
+Ouvrir http://localhost:8000/ dans le navigateur. Les moteurs tournent dans un Web Worker, les exports sont JSON et CSV. Les expériences de référence à T=95 sont plus lentes. Pour les figures, installer `matplotlib==3.10.8` (ou environnement compatible) et lancer `py experiences/figures.py`. Pour la vérification navigateur : `py -m pip install playwright==1.56.0`, `py -m playwright install chromium`, `py validation/browser_check.py`. Le test navigateur n'a pas pu s'exécuter dans l'environnement de génération (navigation locale bloquée par une règle de l'environnement). Il reste à exécuter sur un ordinateur normal. Le code de calcul est partagé entre Node et navigateur (pas deux copies).
 
-* **Modèle** : états (a, h, fork), actions adopt / override / match / wait, transitions et récompenses du tableau 1 de [2].
-* **Objectif** : ρ = E[R_a] / (E[R_a] + E[R_h]), rapport des récompenses cumulées. Évalué exactement pour une politique par la distribution stationnaire de la chaîne induite.
-* **Algorithme** : récompense linéaire (1−p)·r_a − p·r_h, dichotomie sur p, itération de valeur relative pour chaque p.
-* **Contrôle d'erreur** :
-  1. bornes sur le gain moyen de chaque MDP, `min(Tv−v) ≤ g ≤ max(Tv−v)`, qui donnent un encadrement `[rho_lo, rho_hi]` du MDP tronqué ;
-  2. borne basse du modèle non tronqué : le MDP tronqué restreint les stratégies ;
-  3. **borne haute du modèle non tronqué** : MDP sur-payant de la section 4.2 de [2] (Prop. 3, Cor. 14), `rho_ub = rho_lo + 2u`.
-* **Écart connu avec l'article** : à la frontière (max(a, h) = Lmax), l'article n'autorise que adopt dans le MDP sous-payant ; ici override reste permis quand a > h. La valeur obtenue reste une borne basse valide et au moins égale à celle de l'article.
+## Structure
 
-### Reproduction de l'article (tests de non-régression)
+| Chemin | Rôle |
+|---|---|
+| `docs/engines.mjs` | Moteurs scientifiques communs à Node et au navigateur |
+| `docs/index.html`, `style.css`, `app.mjs`, `worker.mjs` | Interface à deux onglets |
+| `validation/tests.mjs` | 12 tests unitaires et non-régression (dont un test de signalement de l'écart moteur 1) |
+| `validation/browser_check.py` | Vérification locale navigateur/Node et exports |
+| `validation/results/` | Expériences JSON/CSV et figures |
+| `experiences/run.mjs`, `figures.py` | Régénération des résultats |
+| `rapport/` | Rapport scientifique de travail |
+| `selfish/`, `tests/`, `results/`, `experiments/` | Si présents dans le dépôt initial : moteur Python précédent et résultats d'origine, conservés séparément ; non réexécutés ici. |
 
-| Référence [2] | Attendu | Obtenu |
-|---|---|---|
-| Tableau 2, α = 1/3, γ = 0, ε-OPT | 0,33705 | 0,337051 (Lmax = 60) |
-| Tableau 2, revenu de SM1, α de 0,35 à 0,475, γ = 0 | 0,36650 … 0,78254 | forme close d'Eyal-Sirer, écart ≤ 1,5·10⁻⁵ |
-| Proposition 1, γ = 1 | ρ* = α/(1−α) | retrouvé pour α ∈ {0,1 ; 0,25 ; 0,4} |
-| Tableau 4, politique optimale α = 0,35, γ = 0, états irrelevant, a, h ≤ 8 | 59 actions | 59 sur 59 identiques |
+## Modèles et limites
 
-Le tableau 4 a été retranscrit à la main depuis [2] (`tests/reference/sapirshtein_table4.py`) : à relire avant de le citer.
+**Double dépense.** q dans ]0, 0,5[, z entier 1–30, delta dans ]0,1[, B optionnel strictement positif. Horizon initial 4z+20, doublé jusqu'à la stabilité empirique ou la limite (2048 par défaut, 4096 maximum). Induction par diagonales avec mémoire O(n) et temps O(n²). Dinkelbach sur P/L ; départage provisoire par probabilité de succès en cas d'égalité numérique. Ce n'est pas une implémentation validée de l'Algorithme 1 de [1]. La sortie `complete=false` et `beta=null` sont intentionnelles.
 
-### Résultats sur les 12 couples (Lmax = 40, ε = 1e-6)
+**Minage optimal.** alpha dans ]0,0,5[, gamma dans [0,1], Lmax entier 2–100, tolérances positives <1. Modèle de la table 1 de [2] ; frontière stricte adopt dans le MDP sous-payant, contrairement à la variante Python initiale qui autorisait override. Récompense linéaire (1−rho)r_a−rho r_h, itération de valeur relative amortie, dichotomie avec contrôle des résidus. Borne supérieure du modèle non tronqué calculée via le MDP sur-payant, proposition 3 et corollaire 14. Évaluation de la politique via distribution stationnaire obtenue par itération paresseuse. Les bornes sont numériques en flottants, non certifiées par arithmétique d'intervalles. Les valeurs de Lmax proches de 100 et alpha proche de 0,5 peuvent nécessiter beaucoup de temps. La limite d'itérations est 30000 (modifiable en CLI). L'interface interrompt un calcul dépassant 120 s et indique qu'il est incomplet. Les calculs ne se connectent jamais au réseau Bitcoin.
 
-Voir `results/mining_12_cases.md`, `results/mining_rho_vs_alpha.png` et `results/policy_map_*.png`.
-Exports de politique : `results/policy_*.csv` et `results/policy_*.json` (paramètres inclus).
+## Publication GitHub Pages
+
+Pousser les fichiers dans la branche `main` (sans effacer le travail précédent). Dans Settings → Pages → Build and deployment, choisir Deploy from a branch, `main`, `/docs`, puis Save. Ouvrir l'URL depuis une fenêtre privée, exécuter chaque exemple et vérifier les téléchargements. Le lien doit être validé avant la remise. Le tag de remise ne doit être posé qu'après correction et vérification des points ouverts. `git rev-parse HEAD` identifie le commit testé.
 
 ## Références
 
-1. C. Grunspan, R. Pérez-Marco, *Computing the critical payment of a double spend in a few backward inductions*, Zenodo, v2, 2026. DOI 10.5281/zenodo.24507474.
-2. A. Sapirshtein, Y. Sompolinsky, A. Zohar, *Optimal Selfish Mining Strategies in Bitcoin*, FC 2016. arXiv:1507.06183.
-3. R. Bar-Zur, I. Eyal, A. Tamar, *Efficient MDP Analysis for Selfish-Mining in Blockchains*, AFT 2020.
-4. GitHub Docs, *What is GitHub Pages?*
+1. C. Grunspan et R. Pérez-Marco, *Computing the critical payment of a double spend in a few backward inductions*, Zenodo v2, DOI 10.5281/zenodo.24507474 (référence imposée par l'énoncé, non accessible lors de cette implémentation).
+2. A. Sapirshtein, Y. Sompolinsky et A. Zohar, *Optimal Selfish Mining Strategies in Bitcoin*, arXiv:1507.06183v2, Financial Cryptography 2016, DOI 10.1007/978-3-662-54970-4_30. Table 1, section 4, proposition 1 et table 2.
+3. GitHub Docs, *What is GitHub Pages?* https://docs.github.com/pages/getting-started-with-github-pages/what-is-github-pages
 
-## Déclaration d'usage d'outils d'IA
+## Contribution et utilisation de l'IA
 
-**À compléter par les auteurs, conformément à l'énoncé.** Indiquer quels outils ont été utilisés, pour quelles parties, et comment les productions ont été vérifiées.
+Version de travail développée avec assistance d'outils d'IA (Claude pour la version Python initiale, ChatGPT pour la nouvelle implémentation JavaScript, l'interface, les expériences, les tests et le rapport). Le code JavaScript réimplémente le modèle scientifique et s'appuie sur le dépôt initial pour comparer les choix d'architecture. Les vérifications réellement effectuées sont les tests Node et expériences consignés dans `validation/`. L'étudiant doit relire, comprendre, corriger les écarts et compléter sa déclaration personnelle conformément à la consigne.
 
-## Limites connues
-
-* **Moteur 1 (double dépense) : non implémenté.** L'Algorithme 1 de [1] n'a pas pu être lu (PDF Zenodo inaccessible hors téléchargement manuel) ; il ne sera pas reconstitué de mémoire.
-* **Interface web : non réalisée.** Il manque l'application navigateur, l'hébergement et la vérification d'équivalence avec la version locale.
-* Arithmétique flottante sans certification par intervalles : les bornes sont rigoureuses en arithmétique exacte, pas en flottant.
-* La convergence en Lmax est lente quand α s'approche de 0,5 (voir `results/mining_stability_lmax.md`).
+L'aperçu autonome `Bitcoin_Lab_Apercu.html` est généré par `node experiences/preview.mjs`. Il contient les mêmes sources et permet un essai sans serveur (si les Web Workers Blob sont autorisés par le navigateur). Il n'a pas été testé dans le navigateur de génération, pour la même raison que le site. Les dépendances de génération du rapport sont ReportLab, Pillow et les polices DejaVu (le PDF est déjà fourni).

@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {doubleSpend,terminal,buildMDP,selfishMining,honestPolicy,evaluate} from '../docs/engines.mjs';
+test('Entrées double dépense invalides',()=>{for(const q of [0,.5,-1,NaN])assert.throws(()=>doubleSpend({q,z:1}));assert.throws(()=>doubleSpend({q:.2,z:1.5}));});
+test('Conditions terminales du prototype',()=>{assert.deepEqual(terminal(4,3,3),{P:1,L:0,action:'Crush'});assert.equal(terminal(4,3,4).P,0);assert.equal(terminal(2,3,3).L,2)});
+for(const [q,z,expected] of [[.1,1,4.263158],[.3,3,4.980391]])test(`Double dépense : repère q=${q}, z=${z}`,()=>{const r=doubleSpend({q,z});assert.ok(Math.abs(r.v_n-expected)<1e-6);assert.equal(r.complete,false)});
+test('Double dépense : troisième repère non validé, écart documenté',()=>{const r=doubleSpend({q:.4,z:6});assert.ok(Math.abs(r.v_n-5.693999)>.001);assert.equal(r.beta,null);assert.equal(r.complete,false)});
+test('Domaines MDP',()=>{assert.throws(()=>buildMDP(.5,0,10));assert.throws(()=>buildMDP(.3,1.1,10));assert.throws(()=>buildMDP(.3,0,1));});
+for(const gamma of [0,.5,1])test(`Transitions, actions et honnête, gamma=${gamma}`,()=>{const m=buildMDP(.3,gamma,12);for(let i=0;i<m.N;i++){let [a,h,f]=m.states[i];for(const e of m.edges[i]){assert.ok(Math.abs(e.out.reduce((s,t)=>s+t[0],0)-1)<1e-12);if(e.k===1)assert.ok(a>h);if(e.k===2)assert.ok(a>=h&&f===1);if(Math.max(a,h)===12)assert.equal(e.k,0);for(const t of e.out)assert.ok(t[1]>=0&&t[1]<m.N);}}assert.ok(Math.abs(evaluate(m,honestPolicy(m)).rho-.3)<1e-10);});
+for(const alpha of [.1,.25,.4])test(`Proposition 1 gamma=1 alpha=${alpha}`,()=>{let r=selfishMining({alpha,gamma:1,lmax:40});assert.ok(Math.abs(r.rho_hat-alpha/(1-alpha))<2e-5);assert.ok(r.rho_hat<=r.rho_ub+1e-8);});

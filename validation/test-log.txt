@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: Entrées double dépense invalides
+ok 1 - Entrées double dépense invalides
+  ---
+  duration_ms: 2.175572
+  type: 'test'
+  ...
+# Subtest: Conditions terminales du prototype
+ok 2 - Conditions terminales du prototype
+  ---
+  duration_ms: 0.662342
+  type: 'test'
+  ...
+# Subtest: Double dépense : repère q=0.1, z=1
+ok 3 - Double dépense : repère q=0.1, z=1
+  ---
+  duration_ms: 4.450874
+  type: 'test'
+  ...
+# Subtest: Double dépense : repère q=0.3, z=3
+ok 4 - Double dépense : repère q=0.3, z=3
+  ---
+  duration_ms: 7.498073
+  type: 'test'
+  ...
+# Subtest: Double dépense : troisième repère non validé, écart documenté
+ok 5 - Double dépense : troisième repère non validé, écart documenté
+  ---
+  duration_ms: 3.848412
+  type: 'test'
+  ...
+# Subtest: Domaines MDP
+ok 6 - Domaines MDP
+  ---
+  duration_ms: 0.452394
+  type: 'test'
+  ...
+# Subtest: Transitions, actions et honnête, gamma=0
+ok 7 - Transitions, actions et honnête, gamma=0
+  ---
+  duration_ms: 5.245856
+  type: 'test'
+  ...
+# Subtest: Transitions, actions et honnête, gamma=0.5
+ok 8 - Transitions, actions et honnête, gamma=0.5
+  ---
+  duration_ms: 5.00415
+  type: 'test'
+  ...
+# Subtest: Transitions, actions et honnête, gamma=1
+ok 9 - Transitions, actions et honnête, gamma=1
+  ---
+  duration_ms: 4.175959
+  type: 'test'
+  ...
+# Subtest: Proposition 1 gamma=1 alpha=0.1
+ok 10 - Proposition 1 gamma=1 alpha=0.1
+  ---
+  duration_ms: 473.309747
+  type: 'test'
+  ...
+# Subtest: Proposition 1 gamma=1 alpha=0.25
+ok 11 - Proposition 1 gamma=1 alpha=0.25
+  ---
+  duration_ms: 674.99655
+  type: 'test'
+  ...
+# Subtest: Proposition 1 gamma=1 alpha=0.4
+ok 12 - Proposition 1 gamma=1 alpha=0.4
+  ---
+  duration_ms: 2069.315037
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3342.21725

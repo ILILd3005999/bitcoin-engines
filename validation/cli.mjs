@@ -1,0 +1,3 @@
+import {doubleSpend,selfishMining} from '../docs/engines.mjs';
+const [name,...args]=process.argv.slice(2);if(!['double','mining'].includes(name)||!args.length){console.error('Usage: node validation/cli.mjs double q=0.3 z=3');process.exit(2)}
+try{const params=args[0].startsWith('{')?JSON.parse(args[0]):Object.fromEntries(args.map(x=>{const [key,value]=x.split('=');if(!key||value===undefined)throw new Error('Paramètres sous forme clé=valeur');return [key,Number(value)]}));console.log(JSON.stringify((name==='double'?doubleSpend:selfishMining)(params),null,2))}catch(e){console.error(e.message);process.exit(1)}
