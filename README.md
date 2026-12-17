@@ -3,8 +3,8 @@
 **Ilyasse Dounia — ESILV A5, majeure FinTech.** Version de travail `0.2.0-experimental`.
 
 - Dépôt : https://github.com/ILILd3005999/bitcoin-engines
-- URL attendue après activation de Pages : https://ilild3005999.github.io/bitcoin-engines/ (déploiement à vérifier).
-- Rapport de travail : `rapport/Bitcoin_Lab_Rapport.pdf`.
+- Application en ligne : https://ilild3005999.github.io/bitcoin-engines/docs/index.html (les deux calculs et les trois cartes ont été essayés dans le navigateur par l'étudiant).
+- [Rapport scientifique de travail (PDF)](rapport/Bitcoin_Lab_Rapport.pdf).
 
 ## État de validation
 
@@ -18,6 +18,7 @@ Depuis la racine du dépôt :
 
 ```powershell
 node --test validation/tests.mjs
+node validation/exports.mjs
 node validation/cli.mjs double q=0.3 z=3
 node validation/cli.mjs mining alpha=0.35 gamma=0.5 lmax=30
 node experiences/run.mjs
@@ -25,7 +26,7 @@ node experiences/run.mjs --references
 py -m http.server 8000 --directory docs
 ```
 
-Ouvrir http://localhost:8000/ dans le navigateur. Les moteurs tournent dans un Web Worker, les exports sont JSON et CSV. Les expériences de référence à T=95 sont plus lentes. Pour les figures, installer `matplotlib==3.10.8` (ou environnement compatible) et lancer `py experiences/figures.py`. Pour la vérification navigateur : `py -m pip install playwright==1.56.0`, `py -m playwright install chromium`, `py validation/browser_check.py`. Le test navigateur n'a pas pu s'exécuter dans l'environnement de génération (navigation locale bloquée par une règle de l'environnement). Il reste à exécuter sur un ordinateur normal. Le code de calcul est partagé entre Node et navigateur (pas deux copies).
+Ouvrir http://localhost:8000/ dans le navigateur. Les moteurs tournent dans un Web Worker, les exports sont JSON et CSV. Les expériences de référence à T=95 sont plus lentes. Pour les figures, installer `matplotlib==3.10.8` (ou environnement compatible) et lancer `py experiences/figures.py`. Pour la vérification navigateur : `py -m pip install playwright==1.56.0`, `py -m playwright install chromium`, `py validation/browser_check.py`. Le test automatisé en navigateur local reste à exécuter (navigation locale bloquée dans l'environnement de génération). Le site déployé a été essayé manuellement : v = 4,980391 pour q=0,30, z=3 ; revenu = 43,01765 % pour alpha=0,35, gamma=0,5, Lmax=30 ; trois cartes affichées. Le test d'intégration Node des exports JSON/CSV a réussi (2 237 états pour cet exemple), avec DOM et Worker simulés ; il ne valide pas à lui seul le téléchargement Chrome. Le code de calcul est partagé entre Node et navigateur (pas deux copies).
 
 ## Structure
 
@@ -34,6 +35,7 @@ Ouvrir http://localhost:8000/ dans le navigateur. Les moteurs tournent dans un W
 | `docs/engines.mjs` | Moteurs scientifiques communs à Node et au navigateur |
 | `docs/index.html`, `style.css`, `app.mjs`, `worker.mjs` | Interface à deux onglets |
 | `validation/tests.mjs` | 12 tests unitaires et non-régression (dont un test de signalement de l'écart moteur 1) |
+| `validation/exports.mjs` | Test d'intégration des exports (DOM et Worker simulés, moteurs réels) |
 | `validation/browser_check.py` | Vérification locale navigateur/Node et exports |
 | `validation/results/` | Expériences JSON/CSV et figures |
 | `experiences/run.mjs`, `figures.py` | Régénération des résultats |
@@ -48,7 +50,7 @@ Ouvrir http://localhost:8000/ dans le navigateur. Les moteurs tournent dans un W
 
 ## Publication GitHub Pages
 
-Pousser les fichiers dans la branche `main` (sans effacer le travail précédent). Dans Settings → Pages → Build and deployment, choisir Deploy from a branch, `main`, `/docs`, puis Save. Ouvrir l'URL depuis une fenêtre privée, exécuter chaque exemple et vérifier les téléchargements. Le lien doit être validé avant la remise. Le tag de remise ne doit être posé qu'après correction et vérification des points ouverts. `git rev-parse HEAD` identifie le commit testé.
+Pousser les fichiers dans la branche `main` (sans effacer le travail précédent). Dans Settings → Pages → Build and deployment, choisir Deploy from a branch, `main`, `/docs`, puis Save. Ouvrir l'URL depuis une fenêtre privée, exécuter chaque exemple et vérifier les téléchargements. Le lien direct /docs/index.html fonctionne d'après les essais de l'étudiant ; le fichier index.html à la racine permet aussi d'y accéder si Pages publie la racine. Le tag de remise ne doit être posé qu'après correction et vérification des points ouverts. `git rev-parse HEAD` identifie le commit testé.
 
 ## Références
 
