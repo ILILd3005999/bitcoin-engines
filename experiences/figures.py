@@ -8,7 +8,7 @@ D=read('double_12');M=read('mining_12')
 fig,ax=plt.subplots(figsize=(7.1,3.8))
 for z in [1,3,6]:
  r=[x for x in D if x['z']==z];ax.plot([x['q'] for x in r],[x['v_n'] for x in r],marker='o',label=f'z = {z}')
-ax.set_yscale('log');ax.set(xlabel='Part de puissance q',ylabel='Estimation v_n (récompenses de bloc)',title='Double dépense — prototype non certifié');ax.grid(alpha=.22);ax.legend();fig.tight_layout();fig.savefig(root/'double_exploration.png');plt.close(fig)
+ax.set_yscale('log');ax.set(xlabel='Part de puissance q',ylabel='Estimation v_n (récompenses de bloc)',title='Double dépense — δ = 10⁻⁶');ax.grid(alpha=.22);ax.legend();fig.tight_layout();fig.savefig(root/'double_exploration.png');plt.close(fig)
 fig,ax=plt.subplots(figsize=(7.1,3.8))
 for g in [0,.5,1]:
  r=[x for x in M if x['gamma']==g];ax.plot([x['alpha'] for x in r],[x['rho_hat'] for x in r],marker='o',label=f'γ = {g:g}')

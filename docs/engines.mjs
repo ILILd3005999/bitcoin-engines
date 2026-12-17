@@ -1,53 +1,55 @@
-/* Calculs scientifiques hors réseau. Option A: Sapirshtein et al., arXiv:1507.06183v2.
-   Double dépense : reconstruction provisoire à partir de l'énoncé, pas l'Algorithme 1 vérifié. */
-export const VERSION='0.2.0-experimental';
+/* Modèles mathématiques hors réseau. Sources : Grunspan & Pérez-Marco, Zenodo v2,
+   §§2–4 (DOI 10.5281/zenodo.24507474) ; Sapirshtein et al., arXiv:1507.06183v2.
+   Réimplémentation JavaScript ; programmes des auteurs utilisés pour comparaison. */
+export const VERSION='1.0.0';
 const now=()=>performance.now();
 function check(ok,msg){if(!ok)throw new Error(msg)}
-export function terminal(a,h,z){return a>h?{P:h>=z?1:0,L:0,action:'Crush'}:{P:0,L:a,action:'Abandon'}}
-// Une diagonale a+h à la fois : O(n) mémoire, O(n²) temps.
+export function terminal(a,h,z){return a>h&&h>=z?{P:1,L:0,action:'Crush'}:{P:0,L:a,action:'Abandon'}}
+// Une diagonale a+h à la fois : V, P et L ; O(n) mémoire, O(n²) temps.
 export function backward(q,z,n,theta){
- let P=new Float64Array(n+2),L=new Float64Array(n+2),P2=new Float64Array(n+2),L2=new Float64Array(n+2);
- for(let s=n;s>=0;s--){
-  for(let a=0;a<=s;a++){
-   const h=s-a; let {P:p,L:l}=terminal(a,h,z);
-   if(s<n && !(a>h&&h>=z)){
-    const pt=q*P[a+1]+(1-q)*P[a],lt=q*L[a+1]+(1-q)*L[a];
-    const diff=(pt-theta*lt)-(p-theta*l);
-    // Départage provisoire : à égalité numérique, privilégier la probabilité de succès.
-    const scale=Math.max(Math.abs(pt),Math.abs(theta*lt),Math.abs(p),Math.abs(theta*l),Number.MIN_VALUE);
-    if(s===0||diff>8*Number.EPSILON*scale||(Math.abs(diff)<=8*Number.EPSILON*scale&&pt>p)){p=pt;l=lt;}
-   }
-   P2[a]=p;L2[a]=l;
+ const p=1-q;let V=new Float64Array(n+2),P=new Float64Array(n+2),L=new Float64Array(n+2),W=new Float64Array(n+2),R=new Float64Array(n+2),S=new Float64Array(n+2);
+ for(let a=0;a<=n;a++){const t=terminal(a,n-a,z);P[a]=t.P;L[a]=t.L;V[a]=t.P-theta*t.L;}
+ for(let d=n-1;d>=1;d--){
+  for(let a=0;a<=d;a++){
+   const h=d-a;
+   if(a>h&&h>=z){W[a]=1;R[a]=1;S[a]=0;continue;}
+   const toss=q*V[a+1]+p*V[a],abandon=-theta*a;
+   // Lemme 3.1 : Toss en cas d'égalité avec Abandon.
+   if(toss>=abandon){W[a]=toss;R[a]=q*P[a+1]+p*P[a];S[a]=q*L[a+1]+p*L[a];}
+   else{W[a]=abandon;R[a]=0;S[a]=a;}
   }
-  [P,P2]=[P2,P];[L,L2]=[L2,L];
+  [V,W]=[W,V];[P,R]=[R,P];[L,S]=[S,L];
  }
- return {P:P[0],L:L[0],F:P[0]-theta*L[0]};
+ // Premier Toss imposé : ne pas maximiser avec Abandon à l'origine.
+ return {F:q*V[1]+p*V[0],P:q*P[1]+p*P[0],L:q*L[1]+p*L[0]};
 }
-export function doubleSpend({q,z,delta=1e-6,B=null,maxHorizon=2048,innerTol=1e-12}){
+export function truncationBound(q,n,theta){const p=1-q;return (n+1/theta)*Math.sqrt(q/p)*Math.pow(4*p*q,n/2)/(q*(p-q));}
+export function doubleSpend({q,z,delta=1e-6,B=null,maxHorizon=2048,innerTol=1e-15}){
  check(Number.isFinite(q)&&q>0&&q<.5,'q doit appartenir à ]0 ; 0,5[.');
  check(Number.isInteger(z)&&z>=1&&z<=30,'z entier de 1 à 30 (limite locale).');
  check(Number.isFinite(delta)&&delta>0&&delta<1,'delta dans ]0 ; 1[.');
  check(B===null||(Number.isFinite(B)&&B>0),'B doit être positif.');
  check(Number.isInteger(maxHorizon)&&maxHorizon>=4*z+20&&maxHorizon<=4096,'Horizon maximal invalide.');
- check(innerTol>0&&innerTol<1,'Tolérance interne invalide.');
+ check(Number.isFinite(innerTol)&&innerTol>0&&innerTol<=1e-8,'Tolérance interne invalide.');
  const start=now();let theta=0,inductions=0,previous=null,history=[],last=null;
  for(let n=4*z+20;n<=maxHorizon;n*=2){
   let innerConverged=false,used=null,oldTheta=theta;
   for(let i=0;i<100;i++){
    const r=backward(q,z,n,theta);inductions++;
-   if(r.L===0){innerConverged=(r.P===0&&theta>0);break;}
-   const next=r.P/r.L;
-   if(!Number.isFinite(next)||next<=0)break;
+   if(!(r.L>0))break;
+   const next=r.P/r.L;if(!Number.isFinite(next)||next<=0)break;
    used=r;oldTheta=theta;theta=next;
-   if(Math.abs(next-oldTheta)<=innerTol*Math.max(next,oldTheta)){innerConverged=true;break;}
+   if(next-oldTheta<=innerTol*next && Math.abs(next-oldTheta)<=16*innerTol*next){innerConverged=true;break;}
   }
-  const v=theta>0?1/theta:null;
+  const v=theta>0&&Number.isFinite(1/theta)?1/theta:null;
+  const beta=v===null?null:truncationBound(q,n,theta);
   const change=previous===null||v===null?null:Math.abs(v-previous)/v;
-  last={n,v_n:v,theta,P:used?.P??null,L:used?.L??null,residual:used?.F??null,relativeChange:change,innerConverged};history.push(last);
-  if(innerConverged&&change!==null&&change<=delta)break;
-  previous=v;
+  last={n,v_n:v,theta,P:used?.P??null,L:used?.L??null,residual:used?.F??null,relativeChange:change,innerConverged,beta:Number.isFinite(beta)?beta:null,lowerBound:v!==null&&Number.isFinite(beta)?v/(1+beta):null};history.push(last);
+  if(innerConverged&&last.beta!==null&&last.beta<=delta)break;
+  if(!innerConverged)break;previous=v;
  }
- return {version:VERSION,method:'Dinkelbach + induction rétrograde (prototype)',q,z,delta,B,maxHorizon,innerTol,...last,beta:null,lowerBound:null,btc:B===null||last.v_n===null?null:B*last.v_n,inductions,seconds:(now()-start)/1000,complete:false,empiricalStable:last.innerConverged&&last.relativeChange!==null&&last.relativeChange<=delta,warning:'Algorithme Zenodo non consulté : β inconnu, convergence empirique uniquement. Ne pas interpréter comme seuil certifié.',history};
+ const complete=last.innerConverged&&last.beta!==null&&last.beta<=delta;
+ return {version:VERSION,method:'Algorithme 1 : Dinkelbach et induction rétrograde',q,z,delta,B,maxHorizon,innerTol,...last,btc:B===null||last.v_n===null?null:B*last.v_n,inductions,seconds:(now()-start)/1000,complete,empiricalStable:last.innerConverged&&last.relativeChange!==null&&last.relativeChange<=delta,warning:complete?'Borne de troncature atteinte ; arrondis non certifiés.':'Calcul incomplet : limite ou convergence non atteinte.',history};
 }
 // MDP tronqué selon la table 1 et les constructions de la section 4.2.
 export const ACTIONS=['adopt','override','match','wait'];
