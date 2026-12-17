@@ -6,6 +6,27 @@
 - Application : https://ilild3005999.github.io/bitcoin-engines/docs/index.html
 - [Rapport scientifique (PDF)](rapport/Bitcoin_Lab_Rapport.pdf)
 
+## Remise du projet — 17 décembre 2026
+
+Bonjour,
+
+Veuillez trouver dans ce dépôt mon projet de programmation scientifique **Bitcoin Lab — Deux moteurs de calcul pour Bitcoin**, dans le cadre de la majeure FinTech à l'ESILV (A5).
+
+| Livrable | Accès |
+|---|---|
+| Application interactive | [Ouvrir les deux calculateurs](https://ilild3005999.github.io/bitcoin-engines/docs/index.html) |
+| Rapport final (7 pages) | [Télécharger le PDF](https://github.com/ILILd3005999/bitcoin-engines/raw/216a4a3105f844bf9a48766f416aea12f094e39a/rapport/Bitcoin_Lab_Rapport.pdf) |
+| Version de remise 1.0.0 | [Code et résultats archivés — commit 216a4a3](https://github.com/ILILd3005999/bitcoin-engines/tree/216a4a3105f844bf9a48766f416aea12f094e39a) |
+| Validation automatisée | [Exécution GitHub Actions réussie](https://github.com/ILILd3005999/bitcoin-engines/actions/runs/50119450561) |
+| Résultats numériques | [CSV, JSON et graphiques](https://github.com/ILILd3005999/bitcoin-engines/tree/216a4a3105f844bf9a48766f416aea12f094e39a/validation/results) |
+
+Le projet comprend les deux moteurs, 24 configurations d'exploration, 12 configurations de stabilité, six reproductions de référence et 13 tests unitaires. Les contrôles Chromium confirment l'identité des résultats navigateur/Node sur les deux exemples, les exports JSON et CSV et le signalement d'une entrée invalide. Les limites numériques et l'assistance IA sont documentées ci-dessous et dans le rapport.
+
+Cordialement,  
+Ilyasse Dounia — ESILV A5, majeure FinTech
+
+> Le commit de remise ci-dessus identifie la version scientifique complète, indépendamment des modifications ultérieures de documentation. Les répertoires historiques `selfish/`, `tests/`, `results/`, `experiments/` et `report/` sont conservés pour traçabilité ; ils ne constituent pas les livrables finaux. Utiliser `docs/`, `validation/` et `rapport/`.
+
 ## Validation scientifique
 
 Les deux moteurs reproduisent les trois repères respectifs des articles [1] et [2]. Pour le moteur 1, l'article et les programmes complémentaires ont été consultés : les valeurs obtenues à δ=10⁻¹⁰ sont 4,2631578947 ; 4,9803913650 ; 5,6939991523, identiques à celles du programme `compute.py` des auteurs aux chiffres affichés (horizons 96, 512, 2816 ; 6, 12, 14 inductions). La borne β est calculée selon la proposition 3.2. Les erreurs d'arrondi ne sont pas certifiées. Les expériences couvrent 12 configurations par moteur et deux études de stabilité par moteur. Les résultats, temps et paramètres figurent dans `validation/results/`.
@@ -47,7 +68,7 @@ Ouvrir http://localhost:8000/. Pour régénérer les figures et le rapport, inst
 
 ## Publication et reproductibilité
 
-GitHub Pages héberge les fichiers statiques ; index.html à la racine redirige vers docs/index.html. Ouvrir le site en navigation privée, lancer les deux exemples et vérifier les téléchargements. Le commit de remise est identifié par GitHub et par l'empreinte SHA-256 du moteur dans le rapport. Les données générées sont associées à la version et au commit de calcul dans les métadonnées.
+GitHub Pages héberge les fichiers statiques ; index.html à la racine redirige vers docs/index.html. Ouvrir le site en navigation privée, lancer les deux exemples et vérifier les téléchargements. Le commit de remise est identifié dans la section Remise ci-dessus et par l'empreinte SHA-256 du moteur dans le rapport. Les données générées sont associées à la version et au commit de calcul dans les métadonnées.
 
 ## Références
 
